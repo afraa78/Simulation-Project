@@ -103,7 +103,7 @@ service_cumulative_probabilities = {
 
 
 def get_service_time(route, random_number=None):
-    """حساب وقت الخدمة للعميل حسب مساره والجدول الاحتمالي الخاص به"""
+
     if random_number is None:
         random_number = random.random()
 
@@ -118,7 +118,7 @@ def get_service_time(route, random_number=None):
 
 
 class ServiceQueue:
-    """طابور خدمة يعتمد على مبدأ FIFO ويتتبع بدء وانتهاء الخدمة والانتظار"""
+  
 
     def __init__(self, name):
         self.name = name
@@ -137,7 +137,7 @@ class ServiceQueue:
         self.waiting_queue.append(entry)
 
     def process_until(self, up_to_time):
-        """تشغيل الطابور وتقديم الخدمة للعملاء حتى لحظة زمنية محددة"""
+    
         while self.waiting_queue:
             next_entry = self.waiting_queue[0]
             cust = next_entry["customer"]
@@ -192,10 +192,10 @@ def simulate_bank_queues(customers):
     for cust in customers:
         arrival = cust["arrival_time"]
 
-        # تحديث حالة جميع الطوابير حتى لحظة وصول العميل الحالي
+        
         advance_all_queues(arrival)
 
-        # التحقق من صحة المسار لحظة الوصول الفعلي
+        
         if cust["type"] == "Customer Service":
             actual_route = choose_route("Customer Service", 0)
         else:
@@ -205,7 +205,7 @@ def simulate_bank_queues(customers):
         queues[actual_route].enqueue(cust, arrival)
         sync_drive_in_view()
 
-    # إنهاء خدمة جميع العملاء المتبقين في الطوابير بعد وصول آخر عميل
+    
     max_time = max(
         [c["arrival_time"] for c in customers]
         + [q.server_busy_until for q in queues.values()],
@@ -224,7 +224,7 @@ def simulate_bank_queues(customers):
 
 
 def print_service_summary(queues):
-    """طباعة ملخص الأداء والانتظار لكل طابور"""
+
     print("\n" + "=" * 75)
     print("BANK QUEUES & SERVICE SUMMARY")
     print("=" * 75)
